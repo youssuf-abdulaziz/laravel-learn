@@ -1,5 +1,5 @@
 @props([
-    'title'=>'Default'
+    'title' => 'Default',
 ])
 
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
     <title>{{ $title }}</title>
     <link rel="stylesheet" href="normalize.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
             color-scheme: light dark;
@@ -23,12 +23,12 @@
             padding: 0;
             margin: 0
         }
-        
-        .card{
+
+        .card {
             background-color: #e9e9e9;
         }
-        
-        .w-44{
+
+        .w-44 {
             width: 400px;
         }
     </style>
@@ -39,7 +39,7 @@
         <nav>
             <a href="/">Home</a>
             <a href="/about">About</a>
-            <a href="/contact">Contact Us</a>
+            <a href="/ideas">Ideas</a>
         </nav>
     </header>
 
