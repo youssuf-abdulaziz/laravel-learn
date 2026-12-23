@@ -15,7 +15,7 @@ Route::patch('/ideas/{idea}', [IdeaController::class,'update']);
 Route::delete('/ideas/{idea}', [IdeaController::class,'destroy']);
 
 Route::get('/register',[RegisteredUserController::class, 'create']);
-Route::get('/register/store',[RegisteredUserController::class, 'store']);
+Route::post('/register/store',[RegisteredUserController::class, 'store']);
 
 
 Route::view('/about', 'about', [
