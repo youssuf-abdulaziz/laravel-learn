@@ -1,9 +1,7 @@
 <?php
 
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\IdeaController;
-use App\Models\Idea;
-use Illuminate\Http\Request;
-// use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home');
@@ -14,10 +12,11 @@ Route::post('/ideas',[IdeaController::class, 'store']);
 Route::get('/ideas/{idea}',[IdeaController::class,'show']);
 Route::get('/ideas/{idea}/edit', [IdeaController::class,'edit']);
 Route::patch('/ideas/{idea}', [IdeaController::class,'update']);
-
-
-
 Route::delete('/ideas/{idea}', [IdeaController::class,'destroy']);
+
+Route::get('/register',[RegisteredUserController::class, 'create']);
+Route::get('/register/store',[RegisteredUserController::class, 'store']);
+
 
 Route::view('/about', 'about', [
     'greeting' => 'Helloooooooo!',
