@@ -40,7 +40,30 @@
         </ul>
     </div>
     <div class="navbar-end flex gap-3 items-center">
-        <a href="/register" class="btn btn-primary">Register</a>
-        <a class="btn">Login</a>
+        @guest
+            <a href="/register" class="btn btn-primary">Register</a>
+            <a href="/login" class="btn">Login</a>
+        @endguest
+
+        @auth
+            <form action="/logout" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="button" class="cursor-pointer" popovertarget="popover-1" style="anchor-name:--anchor-1">
+                    <div class="avatar">
+                        <div class="w-10 rounded-full">
+                            <img alt="Tailwind-CSS-Avatar-component"
+                                src="https://img.daisyui.com/images/profile/demo/yellingcat@192.webp" />
+                        </div>
+                    </div>
+                </button>
+                <ul class="dropdown menu w-52 rounded-box bg-base-100 shadow-xl" popover id="popover-1"
+                    style="position-anchor:--anchor-1">
+                    <li>
+                        <button type="submit">Logout</button>
+                    </li>
+                </ul>
+            </form>
+        @endauth
     </div>
 </header>

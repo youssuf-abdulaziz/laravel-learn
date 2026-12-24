@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RegisteredUserController extends Controller
 {
@@ -30,16 +31,19 @@ class RegisteredUserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'=>['required','min:8','max:16','distinct'],
-            'email'=>['required','email','distinct'],
-            'password'=>['required','min:8','max:20'],
+            'name' => ['required', 'string', 'min:8', 'max:255', 'distinct'],
+            'email' => ['required', 'string', 'email', 'unique:users'],
+            'password' => ['required', 'min:8', 'max:20'],
         ]);
-        
-        User::create([
-            'name'=>$request->name,
-            'email'=>$request->email,
-            'password'=>$request->password,
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => $request->password,
         ]);
+
+        Auth::login($user);
+
         return redirect('/');
     }
 
