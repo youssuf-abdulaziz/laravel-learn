@@ -15,7 +15,7 @@
 
                 <label class="label" for="email">Email</label>
                 <input type="email" id="email" name="email" class="input w-full" placeholder="Email"
-                    value="{{ old('email') }}" autocomplete="username" required autofocus />
+                    value="{{ old('email') }}" autocomplete="email" required autofocus />
                 <x-form.error field="email" />
 
                 <label class="label" for="password">Password</label>

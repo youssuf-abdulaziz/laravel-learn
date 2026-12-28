@@ -11,16 +11,17 @@ class IdeaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $ideas = Idea::query()
-            ->when(request("status"), function ($query, $status) {
-                $query->where("status", $status);
+            ->where('user_id',$request->user()->id)
+            ->when(request('status'), function ($query, $status) {
+                $query->where('status', $status);
             })
             ->get();
 
-        return view("ideas.index", [
-            "ideas" => $ideas,
+        return view('ideas.index', [
+            'ideas' => $ideas,
         ]);
     }
 
@@ -29,7 +30,7 @@ class IdeaController extends Controller
      */
     public function create()
     {
-        return view("ideas.create");
+        return view('ideas.create');
     }
 
     /**
@@ -37,15 +38,16 @@ class IdeaController extends Controller
      */
     public function store(IdeaRequest $request)
     {
-    
+
         // $request->validate([
-        //    'description'=>['required','min:10'] 
+        //    'description'=>['required','min:10']
         // ]);
-    
+
         $newIdeaDescription = $request->description;
         Idea::create([
             'description' => $newIdeaDescription,
             'status' => 'new',
+            'user_id' => $request->user()->id,
         ]);
 
         return redirect('/ideas');
@@ -77,7 +79,7 @@ class IdeaController extends Controller
     public function update(IdeaRequest $request, Idea $idea)
     {
         $idea->update([
-            'description'=> $request->description
+            'description' => $request->description,
         ]);
 
         return redirect("/ideas/{$idea->id}");
