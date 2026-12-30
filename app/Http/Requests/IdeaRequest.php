@@ -32,7 +32,7 @@ class IdeaRequest extends FormRequest
     public function messages()
     {
         return [
-            'description.required' => 'Nigga :attribute is required'
+            'description.required' => 'Nigga! :attribute is required'
         ];
     }
 }

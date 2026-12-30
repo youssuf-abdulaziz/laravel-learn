@@ -20,6 +20,12 @@
                 <li>
                     <a href="/ideas">Ideas</a>
                 </li>
+
+                @can('view-admin')
+                    <li>
+                        <a href="/admin">admin</a>
+                    </li>
+                @endcan
             </ul>
         </div>
         <a href="/" class="btn btn-ghost text-xl">daisyUI</a>
@@ -37,6 +43,12 @@
             <li>
                 <a href="/ideas">Ideas</a>
             </li>
+
+            @can('view-admin')
+                <li>
+                    <a href="/admin">admin</a>
+                </li>
+            @endcan
         </ul>
     </div>
     <div class="navbar-end flex gap-3 items-center">
@@ -49,7 +61,8 @@
             <form action="/logout" method="POST">
                 @csrf
                 @method('DELETE')
-                <button type="button" class="cursor-pointer" popovertarget="popover-1" style="anchor-name:--anchor-1">
+                <button type="button" class="flex items-center gap-2 cursor-pointer" popovertarget="popover-1" style="anchor-name:--anchor-1">
+                    <span >{{ auth()->user()->email }}</span>
                     <div class="avatar">
                         <div class="w-10 rounded-full">
                             <img alt="Tailwind-CSS-Avatar-component"
