@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
 use Illuminate\Auth\Access\Response;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -16,7 +15,7 @@ class IdeaController extends Controller
      */
     public function index()
     {
-        
+
         $ideas = Auth::user()->ideas()
             ->when(request('status'), function ($query, $status) {
                 $query->where('status', $status);
@@ -33,7 +32,10 @@ class IdeaController extends Controller
      */
     public function create()
     {
-        if(!Gate::authorize('create',Idea::class)) return Response::deny();
+        if (! Gate::authorize('create', Idea::class)) {
+            return Response::deny();
+        }
+
         return view('ideas.create');
     }
 
@@ -56,8 +58,10 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
-        if(Auth::user()->cannot('update',$idea)) return Response::denyAsNotFound("Not Found",404); 
-            
+        if (Auth::user()->cannot('update', $idea)) {
+            return Response::denyAsNotFound('Not Found', 404);
+        }
+
         return view('ideas.show', [
             'idea' => $idea,
         ]);

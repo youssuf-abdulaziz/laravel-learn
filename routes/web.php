@@ -31,4 +31,8 @@ Route::view('/about', 'about', [
     'person' => request('name', 'def'),
 ]);
 
+Route::get('/admin', function () {
+    Gate::authorize('view-admin');
 
+    return 'Private Admin only page';
+});

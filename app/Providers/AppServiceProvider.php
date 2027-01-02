@@ -22,6 +22,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-       
+        Gate::define('view-admin', function (User $user) {
+
+            if ($user->email == 'azizy5203@gmail.com') {
+                return Response::allow();
+            }
+
+            return Response::denyAsNotFound();
+        });
     }
 }
